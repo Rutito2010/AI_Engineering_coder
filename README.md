@@ -2,24 +2,33 @@
 
 Orquestador concurrente: 10 llamadas a 3 modelos simulados, `Semaphore(2)` y timeout de 2s sobre el lote.
 
-Requiere Python 3.12+.
+Python **3.12+** (`asyncio.timeout`). El repo lo fija en `.python-version` y `pyproject.toml` (`requires-python = ">=3.12"`).
 
 ```bash
-py start.py
+py --version
 py start.py 10
 ```
 
-El número es opcional (default 10): cuántas llamadas arma `main`.
+El número es cuántas llamadas arma `main` (default 10). `local_llama_call` duerme 3s, así que el lote de 2s dispara `TimeoutError` y el programa no se cae.
 
-## Salida real
+## Salida real (`py start.py 10`)
 
-Los timestamps (`perf_counter`) muestran que las primeras dos tareas arrancan en el mismo instante (tope del semáforo = 2). El resto espera un lugar. A los ~2s el timeout del `gather` corta el lote y se imprime el error, sin traceback.
+Dos `entra` al mismo timestamp (tope 2). El tercero espera al primer `sale`. Al cortar el lote se imprime `TimeoutError` y un dict; no hay traceback.
 
 ```
-14422.540 gpt_4_call
-14422.540 claude_3_call
-14423.050 local_llama_call
-14423.550 gpt_4_call
-14424.072 claude_3_call
-{'error': 'The operation timed out.'}
+14920.290 entra gpt_4_call
+14920.290 gpt_4_call
+14920.290 entra claude_3_call
+14920.290 claude_3_call
+14920.797 sale gpt_4_call
+14920.798 entra local_llama_call
+14920.798 local_llama_call
+14921.299 sale claude_3_call
+14921.299 entra gpt_4_call
+14921.299 gpt_4_call
+14921.802 sale gpt_4_call
+14921.802 entra claude_3_call
+14921.802 claude_3_call
+TimeoutError: el lote tardó más de 2s
+{'error': 'TimeoutError'}
 ```

@@ -36,7 +36,10 @@ sem = asyncio.Semaphore(2)
 
 async def limited(fn):
     async with sem:
-        return await fn()
+        log(f"entra {fn.__name__}")
+        result = await fn()
+        log(f"sale {fn.__name__}")
+        return result
 
 async def main(n=10):
     try:
@@ -45,8 +48,9 @@ async def main(n=10):
             tareas = [limited(modelos[i % 3]) for i in range(n)]
             results = await asyncio.gather(*tareas, return_exceptions=True)
             return results
-    except asyncio.TimeoutError:
-            return {"error": "The operation timed out."}
+    except TimeoutError:
+        print("TimeoutError: el lote tardó más de 2s")
+        return {"error": "TimeoutError"}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
