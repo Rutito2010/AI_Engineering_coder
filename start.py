@@ -1,26 +1,34 @@
+import argparse
 import asyncio
+import time
+
+def log(name):
+    print(f"{time.perf_counter():.3f} {name}")
 
 async def gpt_4_call():
     try:
         async with asyncio.timeout(2.0):
-            print("gpt_4_call")
-            return {"data": "Sample data fetched from the server."}
+            log("gpt_4_call")
+            await asyncio.sleep(0.5)
+            return {"data": "gpt_4"}
     except asyncio.TimeoutError:
             return {"error": "The operation timed out."}
 
 async def claude_3_call():
     try:
         async with asyncio.timeout(2.0):
-            print("claude_3_call")
-            return {"data": "Sample data fetched from the server."}
+            log("claude_3_call")
+            await asyncio.sleep(1.0)
+            return {"data": "claude_3"}
     except asyncio.TimeoutError:
             return {"error": "The operation timed out."}
 
 async def local_llama_call():
     try:
         async with asyncio.timeout(2.0):
-            print("local_llama_call")
-            return {"data": "Sample data fetched from the server."}
+            log("local_llama_call")
+            await asyncio.sleep(3.0)
+            return {"data": "local_llama"}
     except asyncio.TimeoutError:
             return {"error": "The operation timed out."}
 
@@ -41,6 +49,9 @@ async def main(n=10):
             return {"error": "The operation timed out."}
 
 if __name__ == "__main__":
-    print(asyncio.run(main()))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("n", nargs="?", type=int, default=10, help="cuántas llamadas disparar")
+    args = parser.parse_args()
+    print(asyncio.run(main(args.n)))
 
 
