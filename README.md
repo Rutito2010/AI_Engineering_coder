@@ -6,12 +6,12 @@ Python **3.12+** (`asyncio.timeout`). El repo lo fija en `.python-version` y `py
 
 ```bash
 py --version
-py start.py 10
+py orquestador.py 10
 ```
 
 El número es cuántas llamadas arma `main` (default 10). `local_llama_call` duerme 3s, así que el lote de 2s dispara `TimeoutError` y el programa no se cae.
 
-## Salida real (`py start.py 10`)
+## Salida real (`py orquestador.py 10`)
 
 Dos `entra` al mismo timestamp (tope 2). El tercero espera al primer `sale`. Al cortar el lote se imprime `TimeoutError` y un dict; no hay traceback.
 

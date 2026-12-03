@@ -12,7 +12,7 @@ async def gpt_4_call():
             await asyncio.sleep(0.5)
             return {"data": "gpt_4"}
     except asyncio.TimeoutError:
-            return {"error": "The operation timed out."}
+        return {"error": "The operation timed out."}
 
 async def claude_3_call():
     try:
@@ -21,7 +21,7 @@ async def claude_3_call():
             await asyncio.sleep(1.0)
             return {"data": "claude_3"}
     except asyncio.TimeoutError:
-            return {"error": "The operation timed out."}
+        return {"error": "The operation timed out."}
 
 async def local_llama_call():
     try:
@@ -30,7 +30,7 @@ async def local_llama_call():
             await asyncio.sleep(3.0)
             return {"data": "local_llama"}
     except asyncio.TimeoutError:
-            return {"error": "The operation timed out."}
+        return {"error": "The operation timed out."}
 
 sem = asyncio.Semaphore(2)
 
